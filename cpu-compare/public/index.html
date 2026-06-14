@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CPU Compare — Сравнение процессоров</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Auth Overlay -->
+<div class="auth-overlay" id="auth-overlay">
+  <div class="auth-box">
+    <div class="auth-logo">
+      <div class="logo-icon">⚡</div>
+      CPU Compare
+    </div>
+
+    <!-- Login form -->
+    <div id="auth-login">
+      <div class="auth-title">Вход</div>
+      <div class="auth-sub">Войдите, чтобы сохранять свои процессоры</div>
+      <div class="auth-error" id="login-error"></div>
+      <div class="auth-form">
+        <input class="auth-input" id="login-username" placeholder="Имя пользователя" autocomplete="username">
+        <input class="auth-input" id="login-password" type="password" placeholder="Пароль" autocomplete="current-password">
+        <button class="auth-btn" onclick="doLogin()">Войти</button>
+      </div>
+      <div class="auth-switch">Нет аккаунта? <a onclick="switchAuth('register')">Зарегистрироваться</a></div>
+    </div>
+
+    <!-- Register form -->
+    <div id="auth-register" style="display:none">
+      <div class="auth-title">Регистрация</div>
+      <div class="auth-sub">Создайте аккаунт — это бесплатно и локально</div>
+      <div class="auth-error" id="reg-error"></div>
+      <div class="auth-form">
+        <input class="auth-input" id="reg-username" placeholder="Имя пользователя (мин. 3 символа)" autocomplete="username">
+        <input class="auth-input" id="reg-password" type="password" placeholder="Пароль (мин. 4 символа)" autocomplete="new-password">
+        <button class="auth-btn" onclick="doRegister()">Создать аккаунт</button>
+      </div>
+      <div class="auth-switch">Уже есть аккаунт? <a onclick="switchAuth('login')">Войти</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- Main App -->
+<header class="header">
+  <div class="logo">
+    <div class="logo-icon">⚡</div>
+    CPU Compare
+  </div>
+  <div style="display:flex;align-items:center;gap:16px">
+    <div class="header-count" id="header-count">0 процессоров выбрано</div>
+    <div class="user-badge">
+      <span class="user-name" id="user-name-display"></span>
+      <button class="logout-btn" onclick="doLogout()">Выйти</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Навигация</div>
+      <button class="nav-btn active" data-tab="compare">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Сравнение
+      </button>
+      <button class="nav-btn" data-tab="catalog">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        Каталог
+      </button>
+      <button class="nav-btn" data-tab="add">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        Добавить свой
+      </button>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Для сравнения</div>
+      <div class="slot-list" id="slot-list"></div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <!-- Compare tab -->
+    <div class="tab-panel active" id="tab-compare">
+      <div class="compare-header">
+        <h1 class="compare-title">Сравнение процессоров</h1>
+        <div class="btn-row">
+          <button class="btn btn-ghost" data-tab="catalog">+ Добавить</button>
+          <button class="btn btn-danger" data-action="clear-all">Очистить</button>
+        </div>
+      </div>
+      <div id="compare-content"></div>
+    </div>
+
+    <!-- Catalog tab -->
+    <div class="tab-panel" id="tab-catalog">
+      <h2 class="section-title">Каталог процессоров</h2>
+      <div class="search-row">
+        <input class="search-input" id="search" placeholder="Поиск по названию, сокету...">
+        <button class="filter-btn f-intel" data-filter="Intel">Intel</button>
+        <button class="filter-btn f-amd" data-filter="AMD">AMD</button>
+        <button class="filter-btn f-apple" data-filter="Apple">Apple</button>
+        <button class="filter-btn f-custom" data-filter="Custom">Мои</button>
+      </div>
+      <div class="cpu-grid" id="catalog-grid"></div>
+    </div>
+
+    <!-- Add tab -->
+    <div class="tab-panel" id="tab-add">
+      <h2 class="section-title" style="margin-bottom:6px">Добавить свой процессор</h2>
+      <p style="color:var(--text3);font-size:13px;margin-bottom:24px">Введите характеристики вашего CPU — они сохранятся в вашем аккаунте.</p>
+      <div class="form-wrap">
+        <div class="form-section-title">Основное</div>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label class="form-label">Название *</label>
+            <input class="form-input" id="f-name" placeholder="Пример: Core i7-14700K">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Производитель</label>
+            <select class="form-select" id="f-brand">
+              <option value="Custom">Мой процессор</option>
+              <option value="Intel">Intel</option>
+              <option value="AMD">AMD</option>
+              <option value="Apple">Apple</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Сокет</label>
+            <input class="form-input" id="f-socket" placeholder="LGA1700, AM5, SoC...">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Год выпуска</label>
+            <input class="form-input" id="f-year" type="number" placeholder="2024" min="2010" max="2030">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Техпроцесс (нм)</label>
+            <input class="form-input" id="f-node" type="number" placeholder="7" min="1">
+          </div>
+        </div>
+
+        <div class="form-section-title">Ядра и частоты</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Ядра</label>
+            <input class="form-input" id="f-cores" type="number" placeholder="8" min="1" max="256">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Потоки</label>
+            <input class="form-input" id="f-threads" type="number" placeholder="16" min="1" max="512">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Базовая частота (ГГц)</label>
+            <input class="form-input" id="f-base" type="number" step="0.1" placeholder="3.4" min="0.1" max="10">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Макс. частота (ГГц)</label>
+            <input class="form-input" id="f-boost" type="number" step="0.1" placeholder="5.6" min="0.1" max="10">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Кэш L3 (МБ)</label>
+            <input class="form-input" id="f-cache" type="number" placeholder="24" min="1" max="1024">
+          </div>
+          <div class="form-group">
+            <label class="form-label">TDP (Вт)</label>
+            <input class="form-input" id="f-tdp" type="number" placeholder="125" min="1" max="1000">
+          </div>
+        </div>
+
+        <div class="form-section-title">Тесты производительности</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Одноядерный балл</label>
+            <input class="form-input" id="f-single" type="number" placeholder="2200">
+            <span class="form-hint">Cinebench 2024 / Geekbench 6</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Многоядерный балл</label>
+            <input class="form-input" id="f-multi" type="number" placeholder="24000">
+            <span class="form-hint">Cinebench 2024 / Geekbench 6</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Игровой балл</label>
+            <input class="form-input" id="f-gaming" type="number" placeholder="85">
+            <span class="form-hint">Условно 0–100</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Цена (USD)</label>
+            <input class="form-input" id="f-price" type="number" placeholder="400" min="1">
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" onclick="addCustomCPU()">Добавить процессор</button>
+          <button class="btn btn-ghost" onclick="clearForm()">Сбросить</button>
+        </div>
+        <div id="form-msg" style="display:none" class="form-msg"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Modal picker -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Выбрать процессор</div>
+      <button class="modal-close" data-action="close-modal">✕</button>
+    </div>
+    <input class="search-input" id="modal-search" placeholder="Поиск..." style="margin-bottom:14px">
+    <div class="cpu-grid modal-grid" id="modal-grid"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

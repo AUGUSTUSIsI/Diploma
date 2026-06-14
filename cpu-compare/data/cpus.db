@@ -1,0 +1,3 @@
+{"id":"a2d9522c-2577-4e79-9ced-5b92a9131e23","userId":"4fc86665-a835-4701-9957-3f22ed2a6e15","name":"Ryzen 7 7500F","brand":"AMD","cores":0,"threads":0,"base":0,"boost":0,"cache":0,"tdp":0,"single":0,"multi":0,"gaming":0,"price":0,"year":2026,"socket":"—","node":0,"createdAt":{"$$date":1781468988367},"_id":"7eZJXc69vO76t5o8"}
+{"$$indexCreated":{"fieldName":"userId","unique":false,"sparse":false}}
+{"$$indexCreated":{"fieldName":"id","unique":true,"sparse":false}}

@@ -1,0 +1,4 @@
+{"id":"3ceac260-19a1-4281-b40a-7f34153dd0d1","username":"myron228","password":"$2a$10$sbwQIr5XEwKSGoI22YOp6u3yGrKqL5jpJfrS5exAy1p0IQuDq2bQG","createdAt":{"$$date":1781469002704},"_id":"LlypfM5PFjOIvzXe"}
+{"id":"4fc86665-a835-4701-9957-3f22ed2a6e15","username":"myron","password":"$2a$10$u58ORNNQgarzDrDslw2ywOmT2wgDS7zLDh6TT7c0.8kqX8tF8TEnG","createdAt":{"$$date":1781468894842},"_id":"mZvsNdoXrG0Ar3oT"}
+{"$$indexCreated":{"fieldName":"username","unique":true,"sparse":false}}
+{"$$indexCreated":{"fieldName":"id","unique":true,"sparse":false}}

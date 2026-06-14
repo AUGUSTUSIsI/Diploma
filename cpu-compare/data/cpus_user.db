@@ -1,0 +1,4 @@
+{"$$indexCreated":{"fieldName":"id","unique":true,"sparse":false}}
+{"$$indexCreated":{"fieldName":"userId","unique":false,"sparse":false}}
+{"id":"6704e628-4113-4bab-b129-2ed60fc11c52","userId":"3ceac260-19a1-4281-b40a-7f34153dd0d1","name":"Huj1234","brand":"Apple","cores":0,"threads":0,"base":0,"boost":0,"cache":0,"tdp":0,"single":0,"multi":0,"gaming":0,"price":0,"year":2026,"socket":"AM5","node":0,"createdAt":{"$$date":1781475427663},"_id":"JzY4A6cEnHjCJLCg"}
+{"$$deleted":true,"_id":"JzY4A6cEnHjCJLCg"}
